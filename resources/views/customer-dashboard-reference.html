@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSC Customer Dashboard</title>
+    <link rel="stylesheet" href="/assets/theme.css">
+    <style>
+        /* Dashboard-specific overrides */
+        .checkout-section {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .invoice-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--sp-md) 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .invoice-item:last-child {
+            border-bottom: none;
+            font-weight: var(--fw-bold);
+            font-size: var(--fs-lg);
+            color: var(--accent-neon);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            🏐 NSC
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="#bookings" class="active">Bookings</a></li>
+            <li><a href="#leagues">Leagues</a></li>
+            <li><a href="#courts">Courts</a></li>
+        </ul>
+        <div class="navbar-right">
+            <div class="flex">
+                <span class="text-muted">Alex Johnson</span>
+            </div>
+            <button class="button-ghost button-small">⟨</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="app-content">
+        <div class="container">
+            <!-- Stats Row -->
+            <div class="grid grid-cols-3 mb-lg">
+                <div class="stat-card">
+                    <div class="stat-label">Active Courts</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-change">↑ 2 this week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">My Bookings</div>
+                    <div class="stat-value">4</div>
+                    <div class="stat-change">1 pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tracked Teams</div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-change">2 active matches</div>
+                </div>
+            </div>
+
+            <!-- Booking Section -->
+            <h2 class="mb-lg">Book Your Court</h2>
+            <div class="grid grid-cols-2 gap-xl mb-2xl">
+                <!-- Left Column: Court & Time Selection -->
+                <div>
+                    <!-- Court Selection -->
+                    <div class="card mb-lg">
+                        <div class="card-header">
+                            <h3>Select Court</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid grid-cols-2 gap-lg">
+                                <div class="court-card selected">
+                                    <div class="court-card-image">🏐</div>
+                                    <div class="court-card-body">
+                                        <div class="court-card-name">Court A</div>
+                                        <div class="court-card-detail">Main Hall</div>
+                                        <div class="court-card-detail">Capacity: 20</div>
+                                    </div>
+                                </div>
+                                <div class="court-card">
+                                    <div class="court-card-image">🏐</div>
+                                    <div class="court-card-body">
+                                        <div class="court-card-name">Court B</div>
+                                        <div class="court-card-detail">Side Hall</div>
+                                        <div class="court-card-detail">Capacity: 16</div>
+                                    </div>
+                                </div>
+                                <div class="court-card">
+                                    <div class="court-card-image">🏐</div>
+                                    <div class="court-card-body">
+                                        <div class="court-card-name">Court C</div>
+                                        <div class="court-card-detail">North Wing</div>
+                                        <div class="court-card-detail">Capacity: 18</div>
+                                    </div>
+                                </div>
+                                <div class="court-card">
+                                    <div class="court-card-image">🏐</div>
+                                    <div class="court-card-body">
+                                        <div class="court-card-name">Court D</div>
+                                        <div class="court-card-detail">South Wing</div>
+                                        <div class="court-card-detail">Capacity: 20</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Slot Selection -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Select Time Slot</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" value="2026-06-05">
+                            </div>
+                            <div class="flex flex-wrap gap-md">
+                                <div class="timeslot-chip selected">08:00 - 09:00 $40</div>
+                                <div class="timeslot-chip">09:00 - 10:00 $40</div>
+                                <div class="timeslot-chip">10:00 - 11:00 $40</div>
+                                <div class="timeslot-chip unavailable">11:00 - 12:00 $40</div>
+                                <div class="timeslot-chip">12:00 - 13:00 $50</div>
+                                <div class="timeslot-chip">13:00 - 14:00 $50</div>
+                                <div class="timeslot-chip">14:00 - 15:00 $45</div>
+                                <div class="timeslot-chip unavailable">15:00 - 16:00 $45</div>
+                                <div class="timeslot-chip">16:00 - 17:00 $40</div>
+                                <div class="timeslot-chip">17:00 - 18:00 $40</div>
+                                <div class="timeslot-chip">18:00 - 19:00 $50</div>
+                                <div class="timeslot-chip">19:00 - 20:00 $50</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Checkout -->
+                <div>
+                    <div class="card checkout-section">
+                        <div class="card-header">
+                            <h3>Booking Summary</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="invoice-item">
+                                <span>Court A - Main Hall</span>
+                            </div>
+                            <div class="invoice-item">
+                                <span>Jun 5, 2026 | 08:00 - 09:00</span>
+                            </div>
+                            <div class="invoice-item">
+                                <span>Booking Fee</span>
+                                <span>$40.00</span>
+                            </div>
+                            <div class="invoice-item">
+                                <span>Total</span>
+                                <span>$40.00</span>
+                            </div>
+                        </div>
+
+                        <div class="card-body" style="border-top: 1px solid var(--border-subtle);">
+                            <div class="form-group">
+                                <label>Payment Reference (Offline Transfer)</label>
+                                <input type="text" placeholder="e.g., TXN-2026-001234">
+                            </div>
+                            <div class="form-group">
+                                <label>Notes</label>
+                                <textarea rows="3" placeholder="Special requests or details..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button class="button-primary" style="width: 100%;">
+                                Confirm & Submit Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking History -->
+            <h2 class="mb-lg">Your Booking History</h2>
+            <div class="card">
+                <div class="card-body p-sm">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Court</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 5, 2026</td>
+                                <td>Court A</td>
+                                <td>08:00 - 09:00</td>
+                                <td>$40.00</td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                                <td><span class="badge badge-muted">Awaiting Verification</span></td>
+                            </tr>
+                            <tr>
+                                <td>May 28, 2026</td>
+                                <td>Court B</td>
+                                <td>17:00 - 18:00</td>
+                                <td>$40.00</td>
+                                <td><span class="badge badge-success">Approved</span></td>
+                                <td><span class="badge badge-success">Verified</span></td>
+                            </tr>
+                            <tr>
+                                <td>May 21, 2026</td>
+                                <td>Court A</td>
+                                <td>19:00 - 20:00</td>
+                                <td>$50.00</td>
+                                <td><span class="badge badge-success">Approved</span></td>
+                                <td><span class="badge badge-success">Verified</span></td>
+                            </tr>
+                            <tr>
+                                <td>May 14, 2026</td>
+                                <td>Court C</td>
+                                <td>18:00 - 19:00</td>
+                                <td>$50.00</td>
+                                <td><span class="badge badge-danger">Rejected</span></td>
+                                <td><span class="badge badge-danger">Invalid Payment</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teams & Leagues -->
+            <h2 class="mb-lg mt-2xl">Teams & Leagues</h2>
+            <div class="grid grid-cols-2 gap-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Your Teams</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex flex-col gap-md">
+                            <div style="padding: var(--sp-md); background: var(--bg-surface-hover); border-radius: 6px;">
+                                <div style="font-weight: var(--fw-bold); margin-bottom: var(--sp-xs);">Phoenix Strikers</div>
+                                <div style="font-size: var(--fs-xs); color: var(--text-muted);">Group: Div A | Season: 2026 Spring</div>
+                            </div>
+                            <div style="padding: var(--sp-md); background: var(--bg-surface-hover); border-radius: 6px;">
+                                <div style="font-weight: var(--fw-bold); margin-bottom: var(--sp-xs);">Urban Legends</div>
+                                <div style="font-size: var(--fs-xs); color: var(--text-muted);">Group: Div B | Season: 2026 Spring</div>
+                            </div>
+                            <div style="padding: var(--sp-md); background: var(--bg-surface-hover); border-radius: 6px;">
+                                <div style="font-weight: var(--fw-bold); margin-bottom: var(--sp-xs);">Thunder United</div>
+                                <div style="font-size: var(--fs-xs); color: var(--text-muted);">Group: Div A | Season: 2026 Spring</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>League Standings</h3>
+                    </div>
+                    <div class="card-body p-sm">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;">Pos</th>
+                                    <th>Team</th>
+                                    <th style="text-align: center;">P</th>
+                                    <th style="text-align: center;">Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td style="color: var(--accent-neon); font-weight: var(--fw-bold);">Phoenix Strikers</td>
+                                    <td style="text-align: center;">5</td>
+                                    <td style="text-align: center; color: var(--accent-neon); font-weight: var(--fw-bold);">15</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td>Blazers FC</td>
+                                    <td style="text-align: center;">5</td>
+                                    <td style="text-align: center;">12</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td>Thunder United</td>
+                                    <td style="text-align: center;">4</td>
+                                    <td style="text-align: center;">9</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4</strong></td>
+                                    <td>Urban Legends</td>
+                                    <td style="text-align: center;">5</td>
+                                    <td style="text-align: center;">8</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>

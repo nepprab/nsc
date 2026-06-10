@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSC Admin Control Panel</title>
+    <link rel="stylesheet" href="/assets/theme.css">
+</head>
+<body>
+    <div class="app-layout with-sidebar">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">NSC CONTROL PORTAL</div>
+                <div class="sidebar-brand-sub">Administration Suite</div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item active">
+                    <span style="font-size: 18px;">📊</span>
+                    <span>Dashboard</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">📋</span>
+                    <span>Pending Bookings</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">💰</span>
+                    <span>Payment Verification</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">🏐</span>
+                    <span>Court Matrix</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">⏰</span>
+                    <span>Time Slots</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">🎯</span>
+                    <span>League Manager</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">SA</div>
+                    <div>
+                        <div class="sidebar-user-name">Sarah Admin</div>
+                        <div class="sidebar-user-role">SUPERADMIN</div>
+                    </div>
+                </div>
+                <button class="sidebar-logout">🔓 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="app-content">
+            <div class="container">
+                <!-- Header -->
+                <div style="margin-bottom: var(--sp-2xl); padding-bottom: var(--sp-lg); border-bottom: 1px solid var(--border-subtle);">
+                    <h1>Admin Dashboard</h1>
+                    <p class="text-muted">Manage bookings, payments, courts, and league operations</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-4 mb-2xl">
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Bookings</div>
+                        <div class="stat-value">7</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Awaiting Payment Verification</div>
+                        <div class="stat-value">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Matches</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Courts Online</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                </div>
+
+                <!-- Pending Bookings Section -->
+                <h2 class="mb-lg">Pending Booking Approvals</h2>
+                <div class="card mb-2xl">
+                    <div class="card-body p-sm">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Court</th>
+                                    <th>Date & Time</th>
+                                    <th>Amount</th>
+                                    <th>Payment Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: var(--fw-semibold);">Alex Johnson</div>
+                                        <div style="font-size: var(--fs-xs); color: var(--text-muted);">alex@email.com</div>
+                                    </td>
+                                    <td>Court A - Main Hall</td>
+                                    <td>Jun 5, 2026 | 08:00 - 09:00</td>
+                                    <td>$40.00</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="button button-success button-small">✓ Approve</button>
+                                            <button class="button button-danger button-small">✕ Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: var(--fw-semibold);">Maria Garcia</div>
+                                        <div style="font-size: var(--fs-xs); color: var(--text-muted);">maria@email.com</div>
+                                    </td>
+                                    <td>Court C - North Wing</td>
+                                    <td>Jun 6, 2026 | 17:00 - 18:00</td>
+                                    <td>$40.00</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="button button-success button-small">✓ Approve</button>
+                                            <button class="button button-danger button-small">✕ Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: var(--fw-semibold);">James Chen</div>
+                                        <div style="font-size: var(--fs-xs); color: var(--text-muted);">james@email.com</div>
+                                    </td>
+                                    <td>Court B - Side Hall</td>
+                                    <td>Jun 7, 2026 | 19:00 - 20:00</td>
+                                    <td>$50.00</td>
+                                    <td><span class="badge badge-success">Verified</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="button button-success button-small">✓ Approve</button>
+                                            <button class="button button-danger button-small">✕ Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: var(--fw-semibold);">Sarah Lee</div>
+                                        <div style="font-size: var(--fs-xs); color: var(--text-muted);">sarah.lee@email.com</div>
+                                    </td>
+                                    <td>Court D - South Wing</td>
+                                    <td>Jun 8, 2026 | 18:00 - 19:00</td>
+                                    <td>$50.00</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="button button-success button-small">✓ Approve</button>
+                                            <button class="button button-danger button-small">✕ Reject</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- League Management Match Board -->
+                <h2 class="mb-lg">League Management - Match Results</h2>
+                <div class="card">
+                    <div class="card-body p-sm">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Group</th>
+                                    <th>Home Team</th>
+                                    <th style="text-align: center; width: 100px;">Score</th>
+                                    <th>Away Team</th>
+                                    <th style="width: 100px;">Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jun 5, 2026</td>
+                                    <td>Division A</td>
+                                    <td style="font-weight: var(--fw-semibold);">Phoenix Strikers</td>
+                                    <td style="text-align: center;">
+                                        <div style="display: flex; gap: var(--sp-sm); justify-content: center;">
+                                            <input type="number" value="3" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0">
+                                            <span style="align-self: center;">-</span>
+                                            <input type="number" value="2" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0">
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: var(--fw-semibold);">Blazers FC</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="button button-primary button-small">Save</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 6, 2026</td>
+                                    <td>Division B</td>
+                                    <td style="font-weight: var(--fw-semibold);">Urban Legends</td>
+                                    <td style="text-align: center;">
+                                        <div style="display: flex; gap: var(--sp-sm); justify-content: center;">
+                                            <input type="number" value="" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0" placeholder="—">
+                                            <span style="align-self: center;">-</span>
+                                            <input type="number" value="" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0" placeholder="—">
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: var(--fw-semibold);">Thunder United</td>
+                                    <td><span class="badge badge-info">Scheduled</span></td>
+                                    <td><button class="button button-primary button-small">Save</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 7, 2026</td>
+                                    <td>Division A</td>
+                                    <td style="font-weight: var(--fw-semibold);">Inferno Squad</td>
+                                    <td style="text-align: center;">
+                                        <div style="display: flex; gap: var(--sp-sm); justify-content: center;">
+                                            <input type="number" value="1" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0">
+                                            <span style="align-self: center;">-</span>
+                                            <input type="number" value="1" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0">
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: var(--fw-semibold);">Rising Stars</td>
+                                    <td><span class="badge badge-success">Completed</span></td>
+                                    <td><button class="button button-primary button-small">Save</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Jun 8, 2026</td>
+                                    <td>Division C</td>
+                                    <td style="font-weight: var(--fw-semibold);">Velocity FC</td>
+                                    <td style="text-align: center;">
+                                        <div style="display: flex; gap: var(--sp-sm); justify-content: center;">
+                                            <input type="number" value="" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0" placeholder="—">
+                                            <span style="align-self: center;">-</span>
+                                            <input type="number" value="" style="width: 50px; padding: var(--sp-sm); text-align: center;" min="0" placeholder="—">
+                                        </div>
+                                    </td>
+                                    <td style="font-weight: var(--fw-semibold);">Eclipse United</td>
+                                    <td><span class="badge badge-info">Scheduled</span></td>
+                                    <td><button class="button button-primary button-small">Save</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>

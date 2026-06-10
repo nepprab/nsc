@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSC Superadmin Control Center</title>
+    <link rel="stylesheet" href="/assets/theme.css">
+    <style>
+        .admin-row {
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .admin-row:hover {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .admin-row.expanded {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: var(--sp-md);
+            padding: var(--sp-md);
+            background-color: var(--bg-surface);
+            border-radius: 6px;
+        }
+
+        .permission-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--accent-neon);
+        }
+
+        .terminal-line-expandable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .terminal-line-expandable:hover {
+            background-color: rgba(0, 245, 212, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout with-sidebar">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">NSC CONTROL PORTAL</div>
+                <div class="sidebar-brand-sub">Superadmin Suite</div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item active">
+                    <span style="font-size: 18px;">📊</span>
+                    <span>Dashboard</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">📋</span>
+                    <span>Pending Bookings</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">💰</span>
+                    <span>Payment Verification</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">🏐</span>
+                    <span>Court Matrix</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">⏰</span>
+                    <span>Time Slots</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">🎯</span>
+                    <span>League Manager</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-divider"></div>
+
+            <ul class="sidebar-nav" style="flex: 0;">
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">👥</span>
+                    <span>Admin Management</span>
+                </li>
+                <li class="sidebar-nav-item">
+                    <span style="font-size: 18px;">📟</span>
+                    <span>Audit Trail Logs</span>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">SU</div>
+                    <div>
+                        <div class="sidebar-user-name">Samuel Ultra</div>
+                        <div class="sidebar-user-role">SUPERADMIN</div>
+                    </div>
+                </div>
+                <button class="sidebar-logout">🔓 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="app-content">
+            <div class="container">
+                <!-- Header -->
+                <div style="margin-bottom: var(--sp-2xl); padding-bottom: var(--sp-lg); border-bottom: 1px solid var(--border-subtle);">
+                    <h1>Superadmin Control Center</h1>
+                    <p class="text-muted">Complete system administration, staff management, and audit trail access</p>
+                </div>
+
+                <!-- Admin Management Section -->
+                <h2 class="mb-lg">Admin Privilege Matrix</h2>
+                <div class="card mb-2xl">
+                    <div class="card-header">
+                        <h3>Staff Profiles & Permissions</h3>
+                        <button class="button button-primary button-small">+ Add Admin</button>
+                    </div>
+                    <div class="card-body p-sm">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Permissions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="admin-row" onclick="toggleExpansion(this)">
+                                    <td style="font-weight: var(--fw-semibold);">Sarah Admin</td>
+                                    <td>sarah@nsc.admin</td>
+                                    <td><span class="badge badge-info">ADMIN</span></td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td><span class="text-muted cursor-pointer">Click to expand...</span></td>
+                                </tr>
+                                <tr class="expansion-pane hidden" style="display: none;">
+                                    <td colspan="5">
+                                        <div class="permission-grid">
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm1" checked>
+                                                <label for="perm1">Manage Bookings</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm2" checked>
+                                                <label for="perm2">Verify Payments</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm3" checked>
+                                                <label for="perm3">Manage Courts</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm4" checked>
+                                                <label for="perm4">Manage Time Slots</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm5" checked>
+                                                <label for="perm5">Manage Teams</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm6" checked>
+                                                <label for="perm6">Manage Matches</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm7" checked>
+                                                <label for="perm7">View Audit Logs</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" id="perm8">
+                                                <label for="perm8">Manage Admins</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions">
+                                            <button class="button button-secondary">Cancel</button>
+                                            <button class="button button-primary">Save Changes</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="admin-row" onclick="toggleExpansion(this)">
+                                    <td style="font-weight: var(--fw-semibold);">Marcus Johnson</td>
+                                    <td>marcus@nsc.admin</td>
+                                    <td><span class="badge badge-info">ADMIN</span></td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td><span class="text-muted cursor-pointer">Click to expand...</span></td>
+                                </tr>
+                                <tr class="expansion-pane hidden" style="display: none;">
+                                    <td colspan="5">
+                                        <div class="permission-grid">
+                                            <div class="permission-item">
+                                                <input type="checkbox" checked>
+                                                <label>Manage Bookings</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" checked>
+                                                <label>Verify Payments</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox">
+                                                <label>Manage Courts</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox">
+                                                <label>Manage Time Slots</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" checked>
+                                                <label>Manage Teams</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" checked>
+                                                <label>Manage Matches</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox" checked>
+                                                <label>View Audit Logs</label>
+                                            </div>
+                                            <div class="permission-item">
+                                                <input type="checkbox">
+                                                <label>Manage Admins</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions">
+                                            <button class="button button-secondary">Cancel</button>
+                                            <button class="button button-primary">Save Changes</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr class="admin-row" onclick="toggleExpansion(this)">
+                                    <td style="font-weight: var(--fw-semibold);">Elena Rodriguez</td>
+                                    <td>elena@nsc.admin</td>
+                                    <td><span class="badge badge-warning">SUPERADMIN</span></td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td><span class="text-muted cursor-pointer">Click to expand...</span></td>
+                                </tr>
+                                <tr class="expansion-pane hidden" style="display: none;">
+                                    <td colspan="5">
+                                        <div style="padding: var(--sp-lg); background: var(--bg-surface-hover); border-radius: 8px; text-align: center;">
+                                            <p style="color: var(--color-success); font-weight: var(--fw-bold);">✓ All Permissions Enabled</p>
+                                            <p class="text-muted" style="margin: var(--sp-md) 0 0;">SUPERADMIN accounts have full system access.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Audit Trail Logs Section -->
+                <h2 class="mb-lg">Immutable Audit Trail</h2>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>System Activity & Admin Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="terminal">
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 19:45:32]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Sarah Admin approved booking #1547 | Payment $40.00 ✓</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">Previous State</div>
+                                        <div class="code-diff-old">status: "pending", verified_by: null</div>
+                                    </div>
+                                    <div>
+                                        <div class="code-diff-label">New State</div>
+                                        <div class="code-diff-new">status: "approved", verified_by: 1</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 19:38:15]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Marcus Admin verified payment ref TXN-2026-001234 | User: alex@email.com</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">Previous State</div>
+                                        <div class="code-diff-old">payment_status: "pending", verified_by: null, verified_at: null</div>
+                                    </div>
+                                    <div>
+                                        <div class="code-diff-label">New State</div>
+                                        <div class="code-diff-new">payment_status: "verified", verified_by: 2, verified_at: "2026-05-30 19:38:15"</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 19:22:01]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Elena Admin created new court "Court E" in Hall D</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">Entity Created</div>
+                                        <div class="code-diff-new">id: 5, name: "Court E", location: "Hall D", capacity: 20, is_active: 1</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 19:15:42]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Sarah Admin rejected booking #1545 | Reason: Invalid payment proof</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">Previous State</div>
+                                        <div class="code-diff-old">status: "pending", notes: ""</div>
+                                    </div>
+                                    <div>
+                                        <div class="code-diff-label">New State</div>
+                                        <div class="code-diff-new">status: "rejected", notes: "Invalid payment proof"</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 18:54:18]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Marcus Admin updated match result | Phoenix 3 - 2 Blazers</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">Previous State</div>
+                                        <div class="code-diff-old">home_score: null, away_score: null, status: "scheduled"</div>
+                                    </div>
+                                    <div>
+                                        <div class="code-diff-label">New State</div>
+                                        <div class="code-diff-new">home_score: 3, away_score: 2, status: "completed"</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line">
+                                <span class="terminal-time">[2026-05-30 18:32:07]</span>
+                                <span class="terminal-action" onclick="toggleDetails(this)">Sarah Admin created admin account | Email: newadmin@nsc.admin | Role: ADMIN</span>
+                            </div>
+                            <div class="terminal-details hidden" style="display: none;">
+                                <div class="code-diff">
+                                    <div>
+                                        <div class="code-diff-label">New Admin Account</div>
+                                        <div class="code-diff-new">id: 4, email: "newadmin@nsc.admin", name: "New Admin", role_id: 2</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleExpansion(row) {
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.classList.contains('expansion-pane')) {
+                nextRow.style.display = nextRow.style.display === 'none' ? 'table-row' : 'none';
+                row.classList.toggle('expanded');
+            }
+        }
+
+        function toggleDetails(element) {
+            const parent = element.closest('.terminal-line');
+            const details = parent.nextElementSibling;
+            if (details && details.classList.contains('terminal-details')) {
+                details.style.display = details.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+    </script>
+    <script src="/assets/app.js"></script>
+</body>
+</html>
